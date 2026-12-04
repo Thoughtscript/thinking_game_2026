@@ -2,7 +2,7 @@ name: Set Repository Topics
 on:
   push:
     branches: [main]
-    paths: [".github/topics.json"]
+    paths: [".github/workflows/topics.json"]
 
 jobs:
   sync-topics:
@@ -16,4 +16,4 @@ jobs:
           gh api \
             --method PUT \
             /repos/${{ github.repository }}/topics \
-            --input .github/topics.json
+            --input .github/workflows/topics.json
