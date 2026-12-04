@@ -5,7 +5,7 @@ on:
     paths: 
       - ".github/workflows/topics.json"
       - ".github/workflows/sync-topics.yml"
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
   sync-topics:
