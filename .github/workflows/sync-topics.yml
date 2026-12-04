@@ -1,0 +1,19 @@
+name: Set Repository Topics
+on:
+  push:
+    branches: [main]
+    paths: [".github/topics.json"]
+
+jobs:
+  sync-topics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update topics via GitHub API
+        env:
+          GH_TOKEN: ${{ secrets.ADMIN_TOPIC }}
+        run: |
+          gh api \
+            --method PUT \
+            /repos/${{ github.repository }}/topics \
+            --input .github/topics.json
