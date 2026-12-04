@@ -2,7 +2,10 @@ name: Set Repository Topics
 on:
   push:
     branches: [main]
-    paths: [".github/workflows/topics.json"]
+    paths: 
+      - ".github/workflows/topics.json"
+      - ".github/workflows/sync-topics.yml"
+    workflow_dispatch:
 
 jobs:
   sync-topics:
